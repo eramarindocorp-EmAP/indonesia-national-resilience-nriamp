@@ -38,6 +38,12 @@ jobs:
         run: npm run validate
       - name: Apply migration to disposable PostgreSQL service
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/001_nriamp_core_schema.sql
+      - name: Install and check API service
+        working-directory: services/api
+        run: |
+          npm install --no-audit --no-fund
+          npm run check
+          npm test
       - name: Verify migrated tables and audit trigger
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='nriamp' AND table_name IN ('organizations','users','roles','user_roles','regions','programs','projects','project_gate_reviews','approval_decisions','project_risks','assets','document_register','audit_events')" | grep -x 13
