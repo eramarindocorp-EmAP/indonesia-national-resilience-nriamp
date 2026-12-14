@@ -28,3 +28,11 @@ for (const region of data.regions) {
   assert.match(region.status, /Candidate/i, "Regional entries must remain marked as candidates");
 }
 console.log("NRIAMP validation passed: " + data.projects.length + " projects, " + data.programs.length + " programs, " + data.regions.length + " regional candidates.");
+
+const migration = await readFile(new URL("../database/migrations/001_nriamp_core_schema.sql", import.meta.url), "utf8");
+for (const table of ["organizations","users","roles","user_roles","regions","programs","projects","project_gate_reviews","approval_decisions","project_risks","assets","document_register","audit_events"]) {
+  assert.match(migration, new RegExp("CREATE TABLE IF NOT EXISTS " + table + "\\b"), "Missing core table: " + table);
+}
+assert.match(migration, /CREATE TRIGGER trg_audit_events_immutable/, "Audit immutability trigger required");
+assert.match(migration, /BEFORE UPDATE OR DELETE ON audit_events/, "Audit events must be append-only");
+console.log("NRIAMP schema baseline checks passed.");
