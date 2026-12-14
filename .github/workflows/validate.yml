@@ -1,4 +1,4 @@
-name: NRIAMP Data Validation
+name: NRIAMP Data and Schema Validation
 on:
   push:
     branches: [main, "feature/**"]
@@ -9,8 +9,24 @@ permissions:
   contents: read
 jobs:
   validate-register:
-    name: Validate master project register
+    name: Validate portfolio register and PostgreSQL migration
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: nriamp_test
+          POSTGRES_PASSWORD: test_only_password
+          POSTGRES_DB: nriamp_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nriamp_test -d nriamp_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://nriamp_test:test_only_password@localhost:5432/nriamp_test
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -18,5 +34,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Validate portfolio data
+      - name: Validate portfolio data and schema baseline
         run: npm run validate
+      - name: Apply migration to disposable PostgreSQL service
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/001_nriamp_core_schema.sql
+      - name: Verify migrated tables and audit trigger
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='nriamp' AND table_name IN ('organizations','users','roles','user_roles','regions','programs','projects','project_gate_reviews','approval_decisions','project_risks','assets','document_register','audit_events')" | grep -x 13
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.triggers WHERE trigger_schema='nriamp' AND trigger_name='trg_audit_events_immutable'" | grep -x 1
