@@ -32,7 +32,7 @@ These figures describe the validated repository snapshot, not a live production 
 | Gate | Acceptance evidence | Status |
 |---|---|---|
 | R0 Repository controls | Protected branches, least-privilege access, CI checks | Pending independent verification |
-| R1 Data model | Migration applied to disposable test database; schema and trigger checks pass | <b>Passed in CI run #44</b>; production database not provisioned |
+| R1 Data model | Migration applied to disposable test database; schema and trigger checks pass | **Passed in CI run #44**; production database not provisioned |
 | R2 Identity | Approved provider, MFA, session controls, account lifecycle tests | Not started |
 | R3 Authorization | Route-level RBAC, organization/project scope, deny-by-default integration tests | Helpers authored and unit-tested; route enforcement not started |
 | R4 Workflow | Gate/approval transitions, segregation of duties, immutable decision history | Not started |
@@ -45,8 +45,8 @@ These figures describe the validated repository snapshot, not a live production 
 A project record is not an approval or funding commitment. No project, region, procurement, financing, or investment status may be represented as approved without documentary evidence from the competent authority. Do not populate confidential or restricted information in this public repository.
 
 ## Next execution sequence
-1. Confirm the corrected PostgreSQL migration, trigger, and API test workflow passes.
-2. Confirm the authorized identity provider and hosting/database jurisdiction.
-3. Implement route-level RBAC and organization/project scope with negative integration tests.
-4. Add workflow transition rules and approval segregation tests.
-5. Complete security, privacy, legal, and operational assurance before any production data migration.
+1. Obtain independent engineering/security review of PR #1 and PR #2; both currently have no recorded review.
+2. Approve the identity provider, MFA policy, database/hosting jurisdiction, and production service owner.
+3. Implement and test route-level RBAC, organization/project scope, approval transitions, and segregation of duties before exposing domain APIs.
+4. Provision production infrastructure and secrets through the authorized operators; complete backup/restore, monitoring, incident response, and disaster recovery tests.
+5. Complete legal, privacy, security, environmental/social, and operational acceptance; then obtain a signed release decision.
