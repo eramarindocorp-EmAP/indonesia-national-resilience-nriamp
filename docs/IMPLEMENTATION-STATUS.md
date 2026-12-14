@@ -51,7 +51,7 @@ The workflow database is disposable and exists only during CI. These results ver
 | R2 Identity | Approved provider, MFA, session controls, account lifecycle tests | Not started |
 | R3 Authorization | Route-level RBAC, organization/project scope, deny-by-default integration tests | Reusable guards authored and unit-tested; no domain routes yet, so route integration and DB-backed authorization integration tests remain outstanding |
 | R4 Workflow | Gate/approval transitions, segregation of duties, immutable decision history | Not started |
-| R5 API | OIDC verification, account/role lookup, health endpoints, negative-path tests, domain API | **Foundation and 17 unit tests passed in CI run #59; new route-guard tests added after merge require fresh CI; domain API remains outstanding |
+| R5 API | OIDC verification, account/role lookup, health endpoints, negative-path tests, domain API | **Foundation and 17 unit tests passed in CI run #59; 12 targeted route-guard unit tests passed in an isolated local Node.js test run; fresh GitHub Actions verification is still outstanding; domain API remains outstanding |
 | R6 Operations | Monitoring, backups, restore test, incident and DR runbooks | Not started |
 | R7 Assurance | Security, privacy, legal, E&S and independent acceptance evidence | Not started |
 | R8 Production release | Signed release approval, rollback plan, operational owner | Not started |
