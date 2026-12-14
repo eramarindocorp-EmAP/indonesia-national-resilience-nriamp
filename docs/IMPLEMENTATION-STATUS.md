@@ -6,7 +6,8 @@ Last repository engineering update: 2026-12-15
 - PR #1 (data governance, PostgreSQL core schema, portfolio validation and CI baseline) is merged.
 - PR #2 (API service foundation, OIDC authentication and runtime controls) is merged.
 - PR #3 (fail-closed role, organization, and project-scope authorization guards) is merged.
-- The current `main` commit is `7b5e5a58317a49a4b2e0683e099c45aef78acd79` (merge commit for PR #3).
+- PR #3 authorization-guard integration commit: `7b5e5a58317a49a4b2e0683e099c45aef78acd79`.
+- PR #4 documentation reconciliation is merged; the current `main` commit at this status update is `8f314406fc0764277d406796650954b46ecd845a`.
 - PR #3 has no recorded independent review submission. The merge and passing CI are not substitutes for independent security approval.
 - Current branch-protection/ruleset configuration could not be re-verified through the connected GitHub integration because the API returned 403 (insufficient integration permission). A repository administrator must verify required reviews, status checks, and least-privilege settings directly in GitHub.
 
@@ -24,7 +25,9 @@ Last repository engineering update: 2026-12-15
 ## Latest CI verification
 PR #3's merge commit `7b5e5a58317a49a4b2e0683e099c45aef78acd79` passed GitHub Actions:
 - [Pull request workflow run #64](https://github.com/eramarindocorp-EmAP/indonesia-national-resilience-nriamp/actions/runs/49363434938) — completed successfully.
-- [Main-branch push workflow run #65](https://github.com/eramarindocorp-EmAP/indonesia-national-resilience-nriamp/actions/runs/49363583604) — completed successfully on the merged `main` commit; it independently reran the same validation and test suite.
+- [Main-branch push workflow run #65](https://github.com/eramarindocorp-EmAP/indonesia-national-resilience-nriamp/actions/runs/49363583604) — completed successfully on the PR #3 integration.
+- [Documentation PR validation run #68](https://github.com/eramarindocorp-EmAP/indonesia-national-resilience-nriamp/actions/runs/49364146926) — completed successfully for PR #4.
+- [Main-branch push workflow run #69](https://github.com/eramarindocorp-EmAP/indonesia-national-resilience-nriamp/actions/runs/49364349613) — completed successfully on current `main` after PR #4 merge.
 - Both workflows validated the portfolio register (111 project records, 10 programs, 6 regional candidates), applied the migration to a disposable PostgreSQL 16 service, checked the API, ran tests, and verified 13 core tables plus the immutable audit trigger.
 - API test output in both runs: **25 passed, 0 failed**. This includes the newly added role, organization-scope, and project-scope guard tests.
 - All steps in both workflow jobs completed successfully.
