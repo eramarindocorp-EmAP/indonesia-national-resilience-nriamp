@@ -16,7 +16,7 @@ Last repository engineering update: 2026-12-15
 - Register validation workflow completed successfully.
 - The register contained 111 project records, 10 programs, and 6 candidate regions at the time of validation.
 - Project approval status was not approved for all 111 records at the time of validation.
-- On the previous CI run, the PostgreSQL migration and five configuration tests passed; trigger verification failed due to the workflow's metadata query. The workflow query has since been corrected and Node.js CI upgraded to 22. A corrected CI run passed on the preceding branch snapshot; the latest production-TLS and authorization test additions require their own completed CI run before acceptance.
+- GitHub Actions run #44 completed successfully (run ID `49361287973`): register validation, PostgreSQL 16 migration, API install/check/tests, 13-table verification, and immutable audit-trigger verification all passed. This is CI evidence against a disposable test database, not production deployment or independent assurance. [Run #44](https://github.com/eramarindocorp-EmAP/indonesia-national-resilience-nriamp/actions/runs/49361287973).
 
 These figures describe the validated repository snapshot, not a live production database.
 
@@ -32,11 +32,11 @@ These figures describe the validated repository snapshot, not a live production 
 | Gate | Acceptance evidence | Status |
 |---|---|---|
 | R0 Repository controls | Protected branches, least-privilege access, CI checks | Pending independent verification |
-| R1 Data model | Migration applied to disposable test database; schema and trigger checks pass | Migration authored; corrected CI run in progress |
+| R1 Data model | Migration applied to disposable test database; schema and trigger checks pass | <b>Passed in CI run #44</b>; production database not provisioned |
 | R2 Identity | Approved provider, MFA, session controls, account lifecycle tests | Not started |
 | R3 Authorization | Route-level RBAC, organization/project scope, deny-by-default integration tests | Helpers authored and unit-tested; route enforcement not started |
 | R4 Workflow | Gate/approval transitions, segregation of duties, immutable decision history | Not started |
-| R5 API | OIDC verification, account/role lookup, health endpoints, negative-path tests, domain API | Foundation authored; CI verification in progress |
+| R5 API | OIDC verification, account/role lookup, health endpoints, negative-path tests, domain API | Foundation checks and current unit tests passed in CI #44; JWT/DB auth integration tests and domain API remain outstanding |
 | R6 Operations | Monitoring, backups, restore test, incident and DR runbooks | Not started |
 | R7 Assurance | Security, privacy, legal, E&S and independent acceptance evidence | Not started |
 | R8 Production release | Signed release approval, rollback plan, operational owner | Not started |
