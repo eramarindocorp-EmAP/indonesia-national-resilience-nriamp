@@ -1,0 +1,8 @@
+{
+  "name":"nriamp-national-resilience-dashboard",
+  "version":"1.0.0",
+  "private":true,
+  "description":"Planning dashboard and data validation for Indonesia National Resilience Master Plan 2027-2045",
+  "scripts":{"validate":"node scripts/validate-register.mjs"},
+  "engines":{"node":">=20"}
+}
