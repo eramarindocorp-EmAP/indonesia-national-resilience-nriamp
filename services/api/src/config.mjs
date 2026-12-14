@@ -21,15 +21,21 @@ export function loadConfig(env = process.env) {
     throw new Error("PORT must be a valid TCP port");
   }
 
+  const nodeEnv = env.NODE_ENV ?? "development";
+  const databaseSsl = env.DATABASE_SSL !== "false";
+  if (nodeEnv === "production" && !databaseSsl) {
+    throw new Error("DATABASE_SSL=false is not permitted in production");
+  }
+
   return Object.freeze({
     databaseUrl: env.DATABASE_URL,
-    databaseSsl: env.DATABASE_SSL !== "false",
+    databaseSsl,
     oidcIssuer: issuer.toString().replace(/\/$/, ""),
     oidcAudience: env.OIDC_AUDIENCE,
     oidcJwksUrl: jwksUrl.toString(),
     host: env.HOST ?? "0.0.0.0",
     port,
     logLevel: env.LOG_LEVEL ?? "info",
-    nodeEnv: env.NODE_ENV ?? "development"
+    nodeEnv
   });
 }
