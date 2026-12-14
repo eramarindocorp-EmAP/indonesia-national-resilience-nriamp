@@ -16,7 +16,7 @@ Last repository engineering update: 2026-12-15
 - Register validation workflow completed successfully.
 - The register contained 111 project records, 10 programs, and 6 candidate regions at the time of validation.
 - Project approval status was not approved for all 111 records at the time of validation.
-- On the previous CI run, the PostgreSQL migration and five configuration tests passed; trigger verification failed due to the workflow's metadata query. The workflow query has since been corrected and Node.js CI upgraded to 22. A new run is in progress.
+- On the previous CI run, the PostgreSQL migration and five configuration tests passed; trigger verification failed due to the workflow's metadata query. The workflow query has since been corrected and Node.js CI upgraded to 22. A corrected CI run passed on the preceding branch snapshot; the latest production-TLS and authorization test additions require their own completed CI run before acceptance.
 
 These figures describe the validated repository snapshot, not a live production database.
 
