@@ -61,18 +61,26 @@ app.addHook("preHandler", async (request, reply) => {
     return reply.code(401).send({ error: "unauthorized", message: "Bearer token required" });
   }
 
+  const token = header.slice("Bearer ".length).trim();
+  let payload;
   try {
-    const token = header.slice("Bearer ".length).trim();
-    const { payload } = await jwtVerify(token, jwks, {
+    ({ payload } = await jwtVerify(token, jwks, {
       issuer: config.oidcIssuer,
       audience: config.oidcAudience,
       algorithms: ["RS256", "ES256"]
-    });
-    if (typeof payload.sub !== "string" || !payload.sub) {
-      return reply.code(401).send({ error: "invalid_token", message: "Token subject is required" });
-    }
+    }));
+  } catch {
+    request.log.warn({ requestId: request.id }, "Authentication token rejected");
+    return reply.code(401).send({ error: "invalid_token", message: "Token validation failed" });
+  }
 
-    const result = await pool.query(
+  if (typeof payload.sub !== "string" || !payload.sub) {
+    return reply.code(401).send({ error: "invalid_token", message: "Token subject is required" });
+  }
+
+  let result;
+  try {
+    result = await pool.query(
       `SELECT u.user_id, u.organization_id, u.display_name, u.email, u.account_status,
               COALESCE(array_agg(r.role_code) FILTER (WHERE r.role_code IS NOT NULL), '{}') AS roles
          FROM nriamp.users u
@@ -84,23 +92,23 @@ app.addHook("preHandler", async (request, reply) => {
         GROUP BY u.user_id`,
       [config.oidcIssuer, payload.sub]
     );
-
-    const user = result.rows[0];
-    if (!user || user.account_status !== "active") {
-      return reply.code(403).send({ error: "access_denied", message: "Account is not active or provisioned" });
-    }
-
-    request.principal = Object.freeze({
-      userId: user.user_id,
-      organizationId: user.organization_id,
-      displayName: user.display_name,
-      email: user.email,
-      roles: user.roles
-    });
   } catch (error) {
-    request.log.warn({ err: error }, "Authentication rejected");
-    return reply.code(401).send({ error: "invalid_token", message: "Token validation failed" });
+    request.log.error({ err: error, requestId: request.id }, "Identity account lookup failed");
+    return reply.code(503).send({ error: "identity_store_unavailable", message: "Identity service temporarily unavailable" });
   }
+
+  const user = result.rows[0];
+  if (!user || user.account_status !== "active") {
+    return reply.code(403).send({ error: "access_denied", message: "Account is not active or provisioned" });
+  }
+
+  request.principal = Object.freeze({
+    userId: user.user_id,
+    organizationId: user.organization_id,
+    displayName: user.display_name,
+    email: user.email,
+    roles: user.roles
+  });
 });
 
 app.get("/v1/me", async (request) => ({
