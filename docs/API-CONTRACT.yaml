@@ -1,0 +1,94 @@
+openapi: 3.1.0
+info:
+  title: NRIAMP Portfolio API
+  version: 1.0.0-draft
+  description: Draft contract only. No production API is currently deployed.
+servers:
+  - url: https://api.example.invalid
+    description: Placeholder; replace only after hosting and domain approval.
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/programs:
+    get:
+      summary: List program clusters
+      responses:
+        "200":
+          description: Program list
+  /api/v1/regions:
+    get:
+      summary: List regional pilot candidates
+      responses:
+        "200":
+          description: Candidate region list
+  /api/v1/projects:
+    get:
+      summary: List projects visible to the authenticated principal
+      parameters:
+        - in: query
+          name: programId
+          schema: { type: string }
+        - in: query
+          name: region
+          schema: { type: string }
+        - in: query
+          name: gate
+          schema: { type: string, pattern: "^G[0-9]$" }
+      responses:
+        "200":
+          description: Authorized project list
+        "401":
+          description: Authentication required
+        "403":
+          description: Access denied
+  /api/v1/projects/{projectId}:
+    get:
+      summary: Read one authorized project
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Project detail
+        "404":
+          description: Not found
+        "403":
+          description: Access denied
+  /api/v1/projects/{projectId}/gate-submissions:
+    post:
+      summary: Submit a gate review package; this does not itself approve the gate
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [targetGate, evidenceReferences, rationale]
+              properties:
+                targetGate: { type: string, pattern: "^G[0-9]$" }
+                evidenceReferences:
+                  type: array
+                  items: { type: string }
+                rationale: { type: string, minLength: 20 }
+      responses:
+        "202":
+          description: Submission recorded for authorized review
+        "400":
+          description: Invalid request
+        "401":
+          description: Authentication required
+        "403":
+          description: Submission not permitted
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
