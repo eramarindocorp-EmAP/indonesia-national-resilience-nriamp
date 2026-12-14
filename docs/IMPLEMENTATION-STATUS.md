@@ -24,9 +24,10 @@ Last repository engineering update: 2026-12-15
 ## Latest CI verification
 PR #3's merge commit `7b5e5a58317a49a4b2e0683e099c45aef78acd79` passed GitHub Actions:
 - [Pull request workflow run #64](https://github.com/eramarindocorp-EmAP/indonesia-national-resilience-nriamp/actions/runs/49363434938) — completed successfully.
-- The workflow validated the portfolio register (111 project records, 10 programs, 6 regional candidates), applied the migration to a disposable PostgreSQL 16 service, checked the API, ran tests, and verified 13 core tables plus the immutable audit trigger.
-- API test output: **25 passed, 0 failed**. This includes the newly added role, organization-scope, and project-scope guard tests.
-- All steps in the single workflow job completed successfully.
+- [Main-branch push workflow run #65](https://github.com/eramarindocorp-EmAP/indonesia-national-resilience-nriamp/actions/runs/49363583604) — completed successfully on the merged `main` commit; it independently reran the same validation and test suite.
+- Both workflows validated the portfolio register (111 project records, 10 programs, 6 regional candidates), applied the migration to a disposable PostgreSQL 16 service, checked the API, ran tests, and verified 13 core tables plus the immutable audit trigger.
+- API test output in both runs: **25 passed, 0 failed**. This includes the newly added role, organization-scope, and project-scope guard tests.
+- All steps in both workflow jobs completed successfully.
 
 The workflow database is disposable and exists only during CI. These results verify the tested PR merge snapshot; they do not establish production deployment, production database readiness, independent assurance, or live service availability.
 
