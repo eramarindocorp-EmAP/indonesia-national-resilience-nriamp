@@ -1,0 +1,19 @@
+{
+  "name": "@nriamp/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "check": "node --check src/server.mjs && node --check src/config.mjs"
+  },
+  "dependencies": {
+    "@fastify/helmet": "^13.0.1",
+    "@fastify/rate-limit": "^10.2.1",
+    "fastify": "^5.2.1",
+    "jose": "^6.0.8",
+    "pg": "^8.13.3"
+  }
+}
