@@ -50,7 +50,7 @@ The workflow database is disposable and exists only during CI. These results ver
 | R0 Repository controls | Protected branches, least-privilege access, required CI checks, independent review | Pending administrator verification; PR #3 has no recorded independent review |
 | R1 Data model | Migration applied to disposable test database; schema and trigger checks pass | **Passed in CI run #64**; production database not provisioned |
 | R2 Identity | Approved provider, MFA, session controls, account lifecycle tests | Not started |
-| R3 Authorization | Route-level RBAC, organization/project scope, deny-by-default integration tests | Reusable guards and 18 auth/authorization-related unit tests pass in CI; no domain routes yet, so route integration and DB-backed authorization integration tests remain outstanding |
+| R3 Authorization | Route-level RBAC, organization/project scope, deny-by-default integration tests | Reusable guards and 12 authorization-guard unit tests pass in CI; no domain routes yet, so route integration and DB-backed authorization integration tests remain outstanding |
 | R4 Workflow | Gate/approval transitions, segregation of duties, immutable decision history | Not started |
 | R5 API | OIDC verification, account/role lookup, health endpoints, negative-path tests, domain API | **25 API tests passed in CI run #64**; domain API remains outstanding |
 | R6 Operations | Monitoring, backups, restore test, incident and DR runbooks | Not started |
