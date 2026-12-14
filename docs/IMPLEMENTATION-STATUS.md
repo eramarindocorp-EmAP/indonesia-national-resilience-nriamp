@@ -16,7 +16,7 @@ Last repository engineering update: 2026-12-15
 - Provider-neutral PostgreSQL core schema migration covering organizations, identity references, roles, programs, regions, projects, gate reviews, approval decisions, risks, assets, document register, and append-only audit events.
 - Data governance standard covering classification, access, approvals, privacy, evidence, security, and release conditions.
 - API foundation with OIDC JWT verification, active-account lookup, database-derived roles, liveness/readiness endpoints, and authenticated `/v1/me`.
-- Fail-closed authorization helper functions and unit tests for role membership and organization-scope predicates.
+- Fail-closed authorization helper functions, reusable Fastify role/organization/project-scope guards, and unit tests covering denial, cross-organization exceptions, parameterized project lookup, unknown projects, and authorization-store outages.
 - Authentication hook extracted into a testable module, with negative-path tests for missing bearer tokens, invalid JWTs, missing subjects, identity-store outages, unprovisioned/inactive accounts, active principal resolution, and health-route bypass.
 - API baseline distinguishes invalid tokens (401) from identity-store/database outages (503), and prevents disabling database TLS in production configuration.
 
@@ -37,7 +37,7 @@ The workflow database is disposable and exists only during CI. These results ver
 ## Not yet implemented or verified
 - No production database has been provisioned or connected.
 - No identity provider, MFA, session management, or production identity lifecycle has been configured.
-- Authentication failure-path tests and authorization helper predicates are implemented and unit-tested, but no domain routes exist yet and no project/financial operations are exposed. Every future route must enforce role, organization, and project scope explicitly.
+- Authentication failure-path tests and reusable role/organization/project-scope guards are implemented and unit-tested. No domain routes exist yet and no project/financial operations are exposed. Every future route must explicitly compose authentication, role, organization/project scope, and action-specific policy checks; these guard factories are not automatically applied.
 - No production secrets manager, backup/restore, monitoring, incident response, or disaster recovery has been configured.
 - No independent security, privacy, legal, environmental/social, or operational acceptance review has been completed.
 - No production hosting target has been deployed or verified live.
@@ -49,9 +49,9 @@ The workflow database is disposable and exists only during CI. These results ver
 | R0 Repository controls | Protected branches, least-privilege access, required CI checks, independent review | Pending; branch protection was observed disabled and PR reviews are absent |
 | R1 Data model | Migration applied to disposable test database; schema and trigger checks pass | **Passed in CI run #59**; production database not provisioned |
 | R2 Identity | Approved provider, MFA, session controls, account lifecycle tests | Not started |
-| R3 Authorization | Route-level RBAC, organization/project scope, deny-by-default integration tests | Helpers authored and unit-tested; route enforcement not started |
+| R3 Authorization | Route-level RBAC, organization/project scope, deny-by-default integration tests | Reusable guards authored and unit-tested; no domain routes yet, so route integration and DB-backed authorization integration tests remain outstanding |
 | R4 Workflow | Gate/approval transitions, segregation of duties, immutable decision history | Not started |
-| R5 API | OIDC verification, account/role lookup, health endpoints, negative-path tests, domain API | **Foundation and 17 unit tests passed in CI run #59**; domain API remains outstanding |
+| R5 API | OIDC verification, account/role lookup, health endpoints, negative-path tests, domain API | **Foundation and 17 unit tests passed in CI run #59; new route-guard tests added after merge require fresh CI; domain API remains outstanding |
 | R6 Operations | Monitoring, backups, restore test, incident and DR runbooks | Not started |
 | R7 Assurance | Security, privacy, legal, E&S and independent acceptance evidence | Not started |
 | R8 Production release | Signed release approval, rollback plan, operational owner | Not started |
