@@ -31,3 +31,10 @@ test("rejects non-PostgreSQL database URLs", () => {
 test("rejects invalid port values", () => {
   assert.throws(() => loadConfig({ ...valid, PORT: "70000" }), /valid TCP port/);
 });
+
+test("rejects disabling database TLS in production", () => {
+  assert.throws(
+    () => loadConfig({ ...valid, NODE_ENV: "production", DATABASE_SSL: "false" }),
+    /not permitted in production/
+  );
+});
