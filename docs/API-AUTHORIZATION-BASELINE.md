@@ -1,7 +1,7 @@
 # NRIAMP API Authorization Baseline
 
 ## Current implementation boundary
-The API currently verifies OIDC JWT signatures and issuer/audience, resolves an active local account, and loads roles from PostgreSQL. The authorization helpers in `services/api/src/authorization.mjs` provide tested role and organization-scope predicates for future domain handlers.
+The API verifies OIDC JWT signatures and issuer/audience, resolves an active local account, and loads roles from PostgreSQL. Authentication logic is isolated in `services/api/src/authentication.mjs` so missing credentials, invalid tokens, missing subjects, identity-store outages, inactive accounts, and active-account principal construction can be tested independently. Authorization helpers in `services/api/src/authorization.mjs` provide tested role and organization-scope predicates for future domain handlers.
 
 **These helpers are not a substitute for route-level enforcement.** No project, approval, financial, procurement, or asset mutation route may be exposed until every handler applies an explicit permission policy and organization/project scope check.
 
