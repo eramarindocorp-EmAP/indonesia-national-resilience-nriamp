@@ -1,6 +1,6 @@
 # NRIAMP Release, Tag and Deployment Governance Standard
 
-**Status:** Proposed control standard — adoption and operational configuration pending  
+**Status:** Governance standard with repository controls implemented in part; operational production release remains blocked  
 **Applies to:** Repository releases, version tags, deployment environments, production credentials and release evidence  
 **Project Owner / Central Project Lead:** Ferdynand Marthing  
 **Repository administrator / release authority / environment approvers:** TBD until appointed in writing
@@ -52,7 +52,7 @@ A missing mandatory gate is a hold. A conditional approval is permitted only whe
 - Each tag must point to the exact approved commit SHA and be cross-referenced to the release decision record.
 - Never create a production tag from an unreviewed branch, a draft PR, or a commit whose required checks have not passed.
 
-**Configuration status:** Production tag rules have not yet been evidenced as configured in this repository. The repository administrator must implement and verify the approved tag pattern in GitHub Settings → Rulesets → Tags. Do not invent a tag pattern or release approver.
+**Configuration status — verified by GitHub ruleset read-back (16 December 2026):** The active repository tag ruleset `NRIAMP — Protected Release Tags` (ID `29589996`) targets `refs/tags/nriamp-v*` and applies creation, update and deletion restrictions. Its bypass actor list is empty and GitHub reports current-user bypass as `never`. This intentionally maintains a release freeze: with creation restricted and no bypass actor, no authorized release actor is currently able to create a matching tag. The release actor remains unappointed. Do not add a bypass actor until a named person/team has been formally appointed in writing with narrow scope, effective date, expiry/review date and acceptance.
 
 ## 5. GitHub release record
 
@@ -88,7 +88,7 @@ For each environment, the repository administrator and competent environment own
 
 Production environment approvers must be appointed in writing and must not be inferred from repository ownership or Project Owner status. If the GitHub plan or repository configuration does not support a control, document the limitation and an approved compensating control; do not claim the control is active.
 
-**Configuration status:** Environment protections and production deployment permissions have not yet been verified through the available repository connection. No production environment or approver is asserted to exist.
+**Configuration status — evidenced by administrator screenshots (16 December 2026):** Three repository environments are present: `staging`, `production`, and duplicate-looking `staging.`. The screenshots show required reviewer `eramarindocorporation-oss`, prevent-self-review enabled and administrator bypass disabled for these environments. `staging` and `staging.` are restricted to branch `main`; `production` is restricted to tag pattern `nriamp-v*`. The screenshots show no environment secrets or variables for `staging.`; do not infer production credential readiness. Environment owner and production release authority remain unappointed. Current branch workflow inspection found no environment declarations or deployment jobs across the 38 repository branches inspected. The `staging.` environment is retained pending a definitive historical-deployment and external-integration check; no deletion is authorized by this standard.
 
 ## 7. Build and artifact integrity
 
@@ -175,8 +175,18 @@ Keep sensitive evidence in appropriately access-controlled systems. Do not commi
 
 ## 13. Current verified status and limitations
 
-As of 15 December 2026, the repository main ruleset has been read back and verified active with pull-request review and the required CI check. A non-production PR test demonstrated the required CI check passing while the PR remained blocked pending review.
+As of 16 December 2026:
+- Main branch ruleset ID `29570938` and release-tag ruleset ID `29589996` have been read back from GitHub as Active. Both have empty bypass lists.
+- Release tag pattern `refs/tags/nriamp-v*` has creation, update and deletion restrictions.
+- Administrator screenshots evidence the `staging`, `production` and `staging.` protection settings. Environment owner and production release actor remain unappointed.
+- GitHub Actions policy is restricted to the approved external Actions used by the validation workflow; full-SHA enforcement is enabled; external contributor workflows require approval; default workflow token permissions remain read-only.
+- On `main`, `actions/checkout` is pinned to `3d3c42e5aac5ba805825da76410c181273ba90b1` and `actions/setup-node` to `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`.
+- PR #41 was independently approved and merged. Required validation run #49592296821 completed successfully on merge commit `1fa9c84fe5fbe470368568cc81db330794811b45`.
+- All 38 current branches were inspected for workflow files; no `environment:` declarations or deployment jobs were found in the `.github/workflows/validate.yml` files. Branch topic copies other than `main` and the SHA-pinning branch still reference older `@v4` action tags and must be refreshed before their workflow runs are expected to pass full-SHA enforcement.
+- The Releases panel on the repository homepage displays `No releases published`. The direct `/deployments` page returns 404 and the connected read endpoint could not enumerate deployment history; absence of historical or external deployments is therefore **not proven**.
+- The duplicate-looking `staging.` environment remains in place pending definitive historical-deployment and external-integration checks.
+- The repository-governance reviewer account has been confirmed by the Project Owner as operated by a person independent of the PR author and has submitted approvals on PRs #39–#41. Competence/scope documentation for technical/security assurance remains pending.
 
-The repository Releases endpoint returned an empty list at the time checked. Tag rules and deployment environment protections have not been verified. The available GitHub connector does not expose a ruleset-write action or a supported environment-administration write action. Therefore, this document records the required controls but does not claim they have been configured.
+The above records repository configuration and CI evidence only. They do not appoint a release actor or environment owner, establish production readiness, or authorize a production tag, release or deployment. The release freeze remains in force until the separate appointment and acceptance gates are documented.
 
 **No production release, deployment, programme execution, funding, procurement, contracting or sensitive-data integration is authorized by this document.**
