@@ -43,7 +43,9 @@ No individual is appointed by this register. A PIC becomes assigned only after a
 
 Central leadership and independent assurance are different functions. The Project Owner retains internal strategic direction, but a person who authors or administers a material security control must not be recorded as the independent reviewer of that same work.
 
-An independent reviewer may be appointed later by the Project Owner. Until then, independent review is **Pending — reviewer not yet designated**. No approval or review is implied.
+The Project Owner confirmed on 15 December 2026, in repository Issue #38, that the GitHub account `eramarindocorporation-oss` is operated by a person independent of the PR author. The repository owner connection recorded write-level permission for that account. The account has submitted GitHub approvals on governance PRs #39 and #40 and Actions-hardening PR #41.
+
+This evidence supports the use of that account for **repository governance review**. It does not, by itself, establish professional competence for security, privacy, legal, engineering, operational or statutory assurance, nor does it appoint the account as production release authority. The reviewer's formal scope, competence evidence, conflict declaration and written acceptance remain to be recorded. A separate qualified independent assurance provider for technical/security and operational readiness remains **not yet appointed**.
 
 ## 5. Appointment record template
 
@@ -61,4 +63,4 @@ For each future PIC designation, record:
 Only a written instruction from the Project Owner or a formally authorized successor may amend this interim assignment register. Every amendment must preserve a dated record and must not retrospectively imply that an unappointed PIC had authority.
 
 ---
-**Current status:** Central leadership established; workstream PICs not yet appointed; independent reviewer not yet appointed; operational and production release gates remain separate and applicable.
+**Current status:** Central leadership established; workstream PICs not yet appointed; independent repository governance reviewer identity confirmed by Project Owner and GitHub approvals evidenced on PRs #39–#41; reviewer competence/scope record and independent technical/security assurance appointment remain pending; release actor and environment owners remain unappointed; operational and production release gates remain separate and applicable.
