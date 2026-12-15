@@ -2,7 +2,7 @@
 
 **Document ID:** NRIAMP-GOV-APPT-001  
 **Version:** 1.0.0  
-**Status:** Controlled appointment register — open; appointments and evidence remain subject to the approvals recorded below  
+**Status:** Controlled appointment register — Project Owner has designated the release-tag creation actor; GitHub permission design and final operational gates remain open  
 **Repository:** `eramarindocorp-EmAP/indonesia-national-resilience-nriamp`  
 **Tracking issues:** [#38 — Independent Reviewers and CODEOWNERS](https://github.com/eramarindocorp-EmAP/indonesia-national-resilience-nriamp/issues/38); [#37 — Release Tag and Deployment Controls](https://github.com/eramarindocorp-EmAP/indonesia-national-resilience-nriamp/issues/37)
 
@@ -21,7 +21,7 @@ This register does not create statutory authority, government mandate, funding a
 | Project Owner / Central Project Lead | Recorded in the project leadership register and repository governance materials | Ferdynand Marthing | Strategic project direction and internal appointments; does not replace external legal or public authority |
 | Independent repository governance reviewer | Project Owner confirmation in Issue #38 states that `eramarindocorporation-oss` is operated by a person independent of the PR author; repository permission was recorded as write; GitHub reviews were submitted on PRs #39, #40 and #41 | Identity and repository-review activity evidenced for governance PRs | This evidence is not a professional competence record and does not appoint a production release actor or technical/security assurance provider |
 | Independent technical/security/privacy assurance provider | No competence profile, engagement instrument, scope, or assurance report recorded | **Not appointed** | No independent security, privacy, engineering, legal, safeguards or operational readiness certification may be claimed |
-| Release actor / release authority | No written appointment, accepted scope or effective date recorded | **Not appointed** | Active protected tag ruleset has an empty bypass list; production release tag creation remains frozen |
+| Release-tag creation actor | Project Owner supplied the GitHub account email `eramarindocorp@gmail.com` on 16 December 2026; it matches the connected repository-owner account `eramarindocorp-EmAP` | **Designated for tag creation only; GitHub permission configuration pending** | Not the release decision approver, independent assurer, environment owner or deployment operator; cannot update/delete tags or self-approve a release |
 | Production environment owner | No written appointment recorded | **TBD** | No production credential custody or operational acceptance authority is implied |
 | Staging environment owner | No written appointment recorded | **TBD** | Environment reviewer setting is not an owner appointment |
 | Deployment operator | No written appointment recorded | **TBD** | No production deployment is authorized |
@@ -59,32 +59,61 @@ Before assigning a continuing or specialist scope, record:
 
 Do not place private identity documents, personal contact details or sensitive credentials in this public repository.
 
-## 4. Release actor appointment — intentionally unassigned
+## 4. Release-tag creation actor — designated; GitHub enforcement pending
 
-**Release actor:** TBD  
-**GitHub username or team slug:** TBD  
-**Appointment authority:** Project Owner, through a separate written appointment record  
-**Scope:** No authority currently delegated  
-**Effective date / expiry / review date:** TBD  
-**Acceptance by appointee:** Not received
+**Appointee:** Ferdynand Marthing  
+**GitHub username:** `eramarindocorp-EmAP`  
+**GitHub account email:** `eramarindocorp@gmail.com` (matches the email supplied by the Project Owner and the connected repository-owner account)  
+**Appointment authority:** Project Owner / Central Project Lead, Ferdynand Marthing  
+**Designation record:** Project Owner instruction supplied on 16 December 2026  
+**Role:** Controlled release-tag creation actor (not release approver)  
+**Effective designation date:** 16 December 2026  
+**Expiry / review date:** To be set in the formal appointment instrument  
+**Acceptance:** Account identity confirmed by the Project Owner's supplied email; separate signed appointment instrument is not present in this repository.
 
-### Release freeze currently in effect
+### 4.1 Authorized scope
 
-GitHub ruleset `NRIAMP — Protected Release Tags` (ID `29589996`) is Active and targets `refs/tags/nriamp-v*`. It restricts tag creation, updates and deletion. Its bypass actor list is empty and GitHub reports current-user bypass as `never`.
+The designated account may create a matching `nriamp-v*` release tag only after all of the following are separately evidenced:
+1. A release decision record exists for the exact version, target commit SHA, release class and target environment.
+2. Required CI checks have passed on that exact commit.
+3. A reviewer who is not the release-tag creator has completed the required review.
+4. Project Owner / competent release authority has approved the specific release in writing.
+5. All applicable security, privacy, legal, safeguards and operational gates have been accepted by the competent owners.
 
-Because tag creation is restricted and no bypass actor is configured, the matching production release-tag namespace is intentionally frozen. Do not add the reviewer account, repository administrator, Project Owner, a broad team or any other actor as a bypass actor merely to make releases operable.
+The designated actor is **not** authorized by this appointment to:
+- Approve their own release request or satisfy independent review of their own work;
+- Update, move, retarget or delete an existing `nriamp-v*` tag;
+- Act as independent security/privacy/technical assurance provider;
+- Automatically serve as production environment owner, operations owner or deployment operator;
+- Bypass the main branch ruleset, required CI, environment approvals or any external legal/operational authorization;
+- Create a tag while any required release gate is incomplete.
 
-Before a release actor can be enabled, the Project Owner must approve an individual or narrowly scoped team in writing. The appointment must explicitly state:
-- Identity and verified GitHub account/team;
-- What tag and release operations are authorized;
-- Whether creation, update, deletion or publication rights are allowed;
-- Prohibition on approving the actor's own release request;
-- Required independent review and release evidence;
-- Environment and project boundaries;
-- Effective date, expiry/review date and revocation procedure;
-- Conflict-of-interest and incident escalation requirements.
+### 4.2 Required GitHub ruleset design — creation-only permission
 
-After the appointment is approved and accepted, an authorized repository administrator may add only that actor/team to the tag ruleset bypass list, re-read the saved rule, and record evidence. Until then, keep bypass empty and production release **HOLD**.
+The currently verified ruleset `NRIAMP — Protected Release Tags` (ID `29589996`) has one target pattern, `refs/tags/nriamp-v*`, and currently restricts **creation, update and deletion** with an empty bypass list. Do not add `eramarindocorp-EmAP` to this combined ruleset: that would grant a bypass across all included tag lifecycle rules, not only creation.
+
+To provide the designated actor with creation-only capability while preserving tag immutability, the repository administrator must apply a layered-ruleset design. GitHub documents that overlapping rulesets aggregate their rules; restrictions in one active ruleset continue to apply even when an actor bypasses a different ruleset. See [GitHub: About rulesets and rule layering](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) and [GitHub: Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets).
+
+Perform the change in this order to avoid a period with unprotected tag creation:
+
+1. **Create a second active tag ruleset** named `NRIAMP — Controlled Release Tag Creation`, targeting exactly `refs/tags/nriamp-v*`. Select **Restrict creations** only. Leave **Restrict updates** and **Restrict deletions** off in this second ruleset. Add only the specific user `eramarindocorp-EmAP` to its bypass list, if GitHub resolves that exact account. Do not add a role, broad team, or repository-admin class.
+2. **Edit the existing ruleset** `NRIAMP — Protected Release Tags` (ID `29589996`). Remove only **Restrict creations**. Keep **Restrict updates** and **Restrict deletions** enabled. Keep its bypass list empty.
+3. Re-read both saved rulesets. Both must be **Active**, target the identical `refs/tags/nriamp-v*` pattern, and show:
+   - Creation-only ruleset: creation restricted; only `eramarindocorp-EmAP` bypasses this ruleset.
+   - Lifecycle-protection ruleset: updates and deletions restricted; bypass list empty.
+4. Record screenshots and API read-back in Issue #37. If either ruleset cannot be saved or read back exactly, do not create a release tag and restore/retain the existing frozen configuration.
+
+Under this design, the named actor can bypass only the creation restriction in the creation-only ruleset. The separate active lifecycle ruleset continues to deny updates and deletions to everyone because it has no bypass actors. Do not weaken or remove the lifecycle ruleset.
+
+**Current status:** The Project Owner designation is recorded, but the second ruleset has not been created and the existing ruleset has not been split. Therefore the actor is not yet operationally enabled and the release freeze remains in force.
+
+### 4.3 Remaining appointment record
+
+- Written appointment instrument with scope, effective date and review/expiry date: pending repository filing.
+- Exact user identity resolved by GitHub: pending administrator confirmation in the bypass picker.
+- Creation-only ruleset: pending administrator configuration and read-back.
+- Independent release approval and non-self-approval evidence: required for each release.
+- Environment owner and deployment operator appointments: remain separate and TBD.
 
 ## 5. Environment roles and current protections
 
@@ -115,19 +144,19 @@ Until that decision is approved, retain the existing branch ruleset's required p
 
 | Field | Required entry |
 |---|---|
-| Appointment ID | TBD |
-| Role / title | TBD |
-| Appointee full name / organization | TBD |
-| GitHub username / team slug | TBD |
-| Appointment authority and evidence link | TBD |
-| Scope and authorized actions | TBD |
-| Explicit exclusions / limits | TBD |
+| Appointment ID | NRIAMP-REL-ACTOR-001 |
+| Role / title | Controlled release-tag creation actor (not release approver) |
+| Appointee full name / organization | Ferdynand Marthing / Eramarindo Corporation |
+| GitHub username / team slug | `eramarindocorp-EmAP` |
+| Appointment authority and evidence link | Project Owner instruction, 16 December 2026; this register and Issue #37 |
+| Scope and authorized actions | Create `nriamp-v*` tags only after a separate written release approval and required evidence; no update/delete |
+| Explicit exclusions / limits | No self-approval, independent assurance, environment ownership, deployment operation or ruleset bypass outside the creation-only ruleset |
 | Competence evidence (if required) | TBD |
 | Independence / conflict declaration | TBD |
 | Repository permission requested | TBD |
-| Effective date | TBD |
+| Effective date | 16 December 2026 (designation); operational enablement only after ruleset read-back |
 | Expiry / review date | TBD |
-| Appointee acceptance | TBD |
+| Appointee acceptance | Account email supplied by Project Owner; separate signed instrument pending |
 | Revocation / replacement process | TBD |
 
 No blank field is implied to be approved. A draft record is not an appointment.
@@ -137,7 +166,7 @@ No blank field is implied to be approved. A draft record is not an appointment.
 **PRODUCTION RELEASE / DEPLOYMENT: HOLD.**
 
 The following are not yet evidenced:
-- Written release actor appointment and acceptance;
+- Formal appointment instrument with scope and review/expiry date; creation-only ruleset split and read-back;
 - Written production environment owner and operations owner;
 - Specialist independent security/privacy/engineering assurance with competence evidence and findings disposition;
 - Historical deployment and external integration check for the duplicate-looking `staging.` environment;
