@@ -41,4 +41,4 @@ jobs:
       - name: Verify migrated tables and audit trigger
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='nriamp' AND table_name IN ('organizations','users','roles','user_roles','regions','programs','projects','project_gate_reviews','approval_decisions','project_risks','assets','document_register','audit_events')" | grep -x 13
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.triggers WHERE trigger_schema='nriamp' AND trigger_name='trg_audit_events_immutable'" | grep -x 1
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='nriamp' AND c.relname='audit_events' AND t.tgname='trg_audit_events_immutable' AND NOT t.tgisinternal" | grep -x 1
