@@ -1,3 +1,4 @@
+# Security note: external Actions are pinned to verified full-length commit SHAs.
 name: NRIAMP Data and Schema Validation
 on:
   push:
