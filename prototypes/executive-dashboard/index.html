@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NRIAMP executive dashboard prototype using synthetic demonstration data only.">
+<title>NRIAMP | Executive Dashboard Prototype</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6fa;--panel:#fff;--ink:#17243a;--muted:#66758c;--line:#e1e7ef;--navy:#102b4e;--blue:#2463a6;--teal:#168b83;--gold:#b58a36;--red:#b94a48;--amber:#a66b14;--shadow:0 8px 28px rgba(24,42,68,.07)}
+[data-theme="dark"]{color-scheme:dark;--bg:#0d1726;--panel:#152338;--ink:#e8eef7;--muted:#9aabc1;--line:#2b3b52;--navy:#0b1d34;--blue:#78aee8;--teal:#5dc5b7;--gold:#e0bb69;--red:#f0807b;--amber:#edb75d;--shadow:0 8px 28px rgba(0,0,0,.22)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.top{background:var(--navy);color:#fff;padding:18px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1.5px solid #d8b96f;border-radius:50%;display:grid;place-items:center;color:#e6c77b;font-weight:800;letter-spacing:.04em}.brand strong{display:block;letter-spacing:.12em;font-size:13px}.brand small{color:#b8c8dc}
+.actions{display:flex;align-items:center;gap:10px}.btn{border:1px solid #8296ae;background:transparent;color:inherit;border-radius:9px;padding:8px 12px;cursor:pointer;font:inherit}.btn:hover{background:rgba(255,255,255,.1)}
+.wrap{max-width:1440px;margin:auto;padding:24px clamp(16px,3vw,36px) 48px}.notice{border:1px solid #d5a94d;background:#fff8e7;color:#634915;border-radius:10px;padding:11px 14px;font-weight:750;letter-spacing:.035em;margin-bottom:20px}[data-theme="dark"] .notice{background:#3b3019;color:#f1d89f;border-color:#80672e}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.heading h1{font-size:clamp(24px,3vw,34px);margin:4px 0;font-weight:750;letter-spacing:-.03em}.sub{color:var(--muted)}.period{color:var(--muted);font-size:12px}
+.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.card{padding:17px}.card label{display:block;color:var(--muted);font-size:12px}.value{font-size:30px;font-weight:760;letter-spacing:-.04em;margin:6px 0}.meta{font-size:11px;color:var(--muted)}.tag{display:inline-flex;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:750;letter-spacing:.04em;background:rgba(22,139,131,.12);color:var(--teal)}
+.two{grid-template-columns:1.2fr .8fr;margin-top:14px}.panel{padding:18px}.panel h2{font-size:15px;margin:0 0 4px}.panel p{color:var(--muted);font-size:12px;margin:0 0 16px}
+.bars{display:grid;gap:13px}.barrow{display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center;font-size:12px}.track{height:9px;background:var(--line);border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--blue)}.fill.teal{background:var(--teal)}.fill.gold{background:var(--gold)}.fill.red{background:var(--red)}
+.statuslist{display:grid;gap:11px}.statusrow{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:9px}.statusrow:last-child{border:0;padding:0}.pill{font-size:11px;font-weight:750;padding:4px 8px;border-radius:7px;background:rgba(166,107,20,.13);color:var(--amber)}.pill.good{background:rgba(22,139,131,.13);color:var(--teal)}.pill.hold{background:rgba(185,74,72,.13);color:var(--red)}
+.tablepanel{margin-top:14px;overflow:hidden}.tablehead{padding:18px 18px 8px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:12px 18px;border-top:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:650;background:rgba(120,140,160,.05)}td strong{font-weight:700}
+.bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}.mini{padding:16px}.mini strong{display:block;font-size:13px;margin-bottom:5px}.mini span{color:var(--muted);font-size:12px}
+footer{color:var(--muted);font-size:11px;margin-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}}
+@media(max-width:480px){.cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:13px}.value{font-size:24px}.barrow{grid-template-columns:95px 1fr 25px}.top{padding:14px}.wrap{padding-top:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="mark">N</div><div><strong>NRIAMP</strong><small>INDONESIA NATIONAL RESILIENCE MASTER PLAN · 2027–2045</small></div></div>
+ <div class="actions"><span style="font-size:11px;color:#c6d4e5">PROTOTYPE / NON-PRODUCTION</span><button class="btn" id="theme" type="button" aria-label="Toggle dark mode">Toggle theme</button></div>
+</header>
+<main class="wrap">
+ <div class="notice">SYNTHETIC DEMO DATA — NOT ACTUAL NRIAMP PERFORMANCE, APPROVALS, FUNDING OR IMPLEMENTATION STATUS</div>
+ <section class="heading"><div><div class="eyebrow">Executive overview</div><h1>Programme Control Dashboard</h1><div class="sub">Portfolio visibility · governance · readiness · risk · evidence</div></div><div class="period">Illustrative reporting cut-off: 15 December 2026<br>All values below are fabricated for interface testing.</div></section>
+ <section class="grid cards" aria-label="Illustrative summary indicators">
+  <article class="card"><label>Candidate work packages</label><div class="value">24</div><span class="tag">DEMO VALUE</span><div class="meta">Illustrative inventory count</div></article>
+  <article class="card"><label>Evidence completeness</label><div class="value">68%</div><span class="tag">DEMO VALUE</span><div class="meta">Synthetic evidence sample</div></article>
+  <article class="card"><label>Open high / critical risks</label><div class="value">7</div><span class="pill hold">DEMO — REVIEW</span><div class="meta">Not a live risk register count</div></article>
+  <article class="card"><label>Formal gate decisions</label><div class="value">3</div><span class="pill">DEMO VALUE</span><div class="meta">Not government or project approvals</div></article>
+ </section>
+ <section class="grid two">
+  <article class="panel"><h2>Illustrative lifecycle distribution</h2><p>Synthetic work-package counts; categories are not actual programme status.</p><div class="bars">
+   <div class="barrow"><span>Candidate / planned</span><div class="track"><div class="fill" style="width:78%"></div></div><strong>9</strong></div>
+   <div class="barrow"><span>Under assessment</span><div class="track"><div class="fill teal" style="width:52%"></div></div><strong>6</strong></div>
+   <div class="barrow"><span>Under review</span><div class="track"><div class="fill gold" style="width:35%"></div></div><strong>4</strong></div>
+   <div class="barrow"><span>On hold</span><div class="track"><div class="fill red" style="width:26%"></div></div><strong>3</strong></div>
+   <div class="barrow"><span>Closed / withdrawn</span><div class="track"><div class="fill" style="width:17%"></div></div><strong>2</strong></div>
+  </div></article>
+  <article class="panel"><h2>Governance control status</h2><p>Illustrative status labels for prototype interaction only.</p><div class="statuslist">
+   <div class="statusrow"><span>Authority and mandate evidence</span><span class="pill">TBD</span></div>
+   <div class="statusrow"><span>Funding verification</span><span class="pill">Not assessed</span></div>
+   <div class="statusrow"><span>Community safeguards</span><span class="pill hold">Review required</span></div>
+   <div class="statusrow"><span>Cybersecurity assurance</span><span class="pill">Pending</span></div>
+   <div class="statusrow"><span>Independent assurance</span><span class="pill">Not appointed</span></div>
+  </div></article>
+ </section>
+ <section class="panel tablepanel"><div class="tablehead"><h2>Illustrative domain control register</h2><p>Demonstration rows only. Replace with approved, access-controlled source data only after governance adoption.</p></div><div class="tablewrap"><table><thead><tr><th>Domain</th><th>Sample KPI</th><th>Demo value</th><th>Evidence state</th><th>Owner</th></tr></thead><tbody>
+  <tr><td><strong>Governance</strong></td><td>Decision traceability</td><td>82%</td><td><span class="pill">Synthetic</span></td><td>TBD</td></tr>
+  <tr><td><strong>Delivery</strong></td><td>Milestone evidence coverage</td><td>64%</td><td><span class="pill">Synthetic</span></td><td>TBD</td></tr>
+  <tr><td><strong>Finance</strong></td><td>Funding verification coverage</td><td>Not assessed</td><td><span class="pill">No live data</span></td><td>TBD</td></tr>
+  <tr><td><strong>Safeguards</strong></td><td>Grievance response timeliness</td><td>Not assessed</td><td><span class="pill">Restricted</span></td><td>TBD</td></tr>
+  <tr><td><strong>Cybersecurity</strong></td><td>Critical findings</td><td>Not assessed</td><td><span class="pill">No live data</span></td><td>TBD</td></tr>
+ </tbody></table></div></section>
+ <section class="bottom">
+  <article class="panel mini"><strong>Decision integrity</strong><span>Every formal status requires an authorized decision reference, scope, date and evidence.</span></article>
+  <article class="panel mini"><strong>Financial segregation</strong><span>Public funds, government reserves, commercial inventory, cooperative accounts and private funds remain separate.</span></article>
+  <article class="panel mini"><strong>Evidence discipline</strong><span>Unknown values remain TBD or Not assessed. A green dashboard or successful CI is not an approval.</span></article>
+ </section>
+ <footer><span>Project Owner / Central Project Lead: Ferdynand Marthing</span><span>PMO, domain PICs and independent assurance: TBD</span><span>Static prototype · No live connections · No production data</span></footer>
+</main>
+<script>
+(function(){const root=document.documentElement;const btn=document.getElementById('theme');btn.addEventListener('click',function(){const next=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',next);});})();
+</script>
+</body></html>
