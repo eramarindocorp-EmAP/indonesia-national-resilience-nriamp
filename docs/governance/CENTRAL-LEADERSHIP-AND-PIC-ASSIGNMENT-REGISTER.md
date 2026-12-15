@@ -47,6 +47,14 @@ The Project Owner confirmed on 15 December 2026, in repository Issue #38, that t
 
 This evidence supports the use of that account for **repository governance review**. It does not, by itself, establish professional competence for security, privacy, legal, engineering, operational or statutory assurance, nor does it appoint the account as production release authority. The reviewer's formal scope, competence evidence, conflict declaration and written acceptance remain to be recorded. A separate qualified independent assurance provider for technical/security and operational readiness remains **not yet appointed**.
 
+## 4.1 Controlled release-tag creation actor designation
+
+On 16 December 2026, the Project Owner designated **Ferdynand Marthing** (GitHub account `eramarindocorp-EmAP`, account email `eramarindocorp@gmail.com`) as the controlled release-tag creation actor for the `nriamp-v*` tag namespace.
+
+This is a narrow execution role only. It does not make the appointee the independent reviewer or final approver of their own release, independent security/privacy assurer, production environment owner, or deployment operator. Each tag creation requires a separate written release decision, passing CI on the exact commit, independent review, and satisfaction of all applicable release gates.
+
+GitHub's current combined tag ruleset (ID `29589996`) still restricts creation, update and deletion with an empty bypass list. The designated account is **not yet operationally enabled**. Repository administration must first configure the two-layer ruleset design recorded in the appointment register and Issue #37: a creation-only ruleset with the specific account bypass, plus a separate active update/deletion ruleset with no bypass actors. Until both rulesets are saved and verified, the existing release freeze remains in effect.
+
 ## 5. Appointment record template
 
 For each future PIC designation, record:
@@ -63,4 +71,4 @@ For each future PIC designation, record:
 Only a written instruction from the Project Owner or a formally authorized successor may amend this interim assignment register. Every amendment must preserve a dated record and must not retrospectively imply that an unappointed PIC had authority.
 
 ---
-**Current status:** Central leadership established; workstream PICs not yet appointed; independent repository governance reviewer identity confirmed by Project Owner and GitHub approvals evidenced on PRs #39–#41; reviewer competence/scope record and independent technical/security assurance appointment remain pending; release actor and environment owners remain unappointed; operational and production release gates remain separate and applicable.
+**Current status:** Central leadership established; workstream PICs not yet appointed; independent repository governance reviewer identity confirmed by Project Owner and GitHub approvals evidenced on PRs #39–#41; reviewer competence/scope record and independent technical/security assurance appointment remain pending; release-tag creation actor designated as Ferdynand Marthing / `eramarindocorp-EmAP` with operational enablement pending the creation-only ruleset split; environment owners remain unappointed; operational and production release gates remain separate and applicable.
